@@ -8,8 +8,9 @@ passport.use(
     { usernameField: "email" },
     async (email, password, done) => {
       try {
-        const query = "SELECT id,name,email FROM funcionarios WHERE email = $1";
-        const result = await pool.query(query, [email]);
+        const query =
+          "SELECT id,nome,email,password FROM funcionarios WHERE email = $1";
+        const result = await pool.query(query, [email.trim()]);
         const user = result.rows[0];
 
         if (!user) return done(null, false);
